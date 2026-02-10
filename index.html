@@ -126,6 +126,42 @@
       from { transform: scale(.96); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      place-items: center;
+      z-index: 10000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 28px;
+      border-radius: 22px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      animation: pop .35s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+      font-size: 32px;
+    }
+
+    .modal-content p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .modal-content button {
+      margin-top: 18px;
+      background: var(--yes);
+      color: white;
+    }
   </style>
 </head>
 
@@ -290,14 +326,40 @@
     noBtn.addEventListener("click", e => e.preventDefault());
 
     /* ---------- YES CLICK ---------- */
+    const modal = document.getElementById("loveModal");
+    const closeModal = document.getElementById("closeModal");
+
     yesBtn.addEventListener("click", () => {
       zone.style.display = "none";
-      hint.style.display = "none";     // HIDE THE HINT
+      hint.style.display = "none";
       result.style.display = "block";
+
       resizeConfettiCanvas();
       fullScreenConfetti();
+
+      // SHOW MODAL AFTER A SHORT DELAY
+      setTimeout(() => {
+        modal.style.display = "grid";
+      }, 600);
     });
+
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
   </script>
+  <!-- CUTE MESSAGE MODAL -->
+  <div id="loveModal" class="modal">
+    <div class="modal-content">
+      <h2>💖 My Valentine 💖</h2>
+      <p>
+        Reenz, you just made my heart do backflips 🥰<br />
+        I’m so lucky to have you.<br />
+        Happy Valentine’s Day 💘
+      </p>
+      <button id="closeModal">Close 💞</button>
+    </div>
+  </div>
 </body>
 </html>
 
